@@ -1,6 +1,9 @@
 # Brain index — rydr-extensions
 
-No session notes yet (Brain created 2026-12-07). Add files here as work happens:
+Sessions:
+- [2026-12-09 — Weather Command 1.1.1 sync](sessions/2026-12-09-weather-command-1.1.1.md)
+
+Layout (files added as work happens):
 - `current-task.md` — goal, done (verified), next, blockers
 - `plan.md` — active plan
 - `decisions.md` — decisions with reasons and sources
