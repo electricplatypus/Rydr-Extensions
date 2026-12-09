@@ -7,13 +7,15 @@
 //
 // Data sources, all already wired up elsewhere in the app (see
 // js/weather.js and js/radar.js) and reused here rather than duplicated:
-// - RydRWeather.current/hourlyPrecip/dailyForecast — OpenWeatherMap, via
-//   the /api/weather proxy so the API key stays server-side.
+// - RydRWeather.current/hourlyPrecip/dailyForecast — NOAA/National Weather
+//   Service first; OpenWeatherMap (via the /api/weather proxy, key stays
+//   server-side) outside the US or if NWS is down.
 // - RydRWeather.getAlerts — NOAA/National Weather Service CAP alerts.
 //   NWS only covers the United States, so the Alerts tab always shows an
 //   empty state (not an error) outside the US.
-// - RydRRadar.fetchTimeline — the same RainViewer (observed, past 60m)
-//   + Rainbow.ai (nowcast, up to +4h) hybrid timeline the main dashboard's
+// - RydRRadar.fetchTimeline — the same NOAA NEXRAD (observed, past 60m)
+//   + NOAA HRRR (forecast, up to +4h) timeline, with RainViewer/Rainbow.ai
+//   outside NOAA's coverage, that the main dashboard's
 //   map radar overlay uses. That module only exposes a Google-Maps
 //   ImageMapType consumer (showFrame/hide), so this plugin renders its
 //   own lightweight tile grid — see the Radar section below.
@@ -744,7 +746,7 @@
         </div>
         <div class="wxc-radar-label" data-radar-label>—</div>
         <div class="wxc-radar-legend"><span>Light</span><div class="wxc-radar-legend-bar"></div><span>Heavy</span></div>
-        <div class="wxc-radar-attrib">Radar: RainViewer, Rainbow.ai &amp; NOAA HRRR (Iowa Environmental Mesonet) · Basemap © CARTO, © OpenStreetMap contributors</div>
+        <div class="wxc-radar-attrib">Radar: NOAA NEXRAD &amp; HRRR (Iowa Environmental Mesonet), RainViewer, Rainbow.ai · Basemap © CARTO, © OpenStreetMap contributors</div>
       </div>
     `;
     return panel.querySelector(".wxc-radar-wrap");
@@ -1071,8 +1073,8 @@
       </label>
 
       <small style="display:block; font-size:11px; color:var(--text-muted); margin-top:10px;">
-        Current/hourly/daily forecasts are sourced from OpenWeatherMap. Watches &amp; warnings are sourced from the
-        National Weather Service (United States only). Riding condition scores are a heuristic estimate, not an
+        Current/hourly/daily forecasts come from NOAA's National Weather Service in the United States, and from
+        OpenWeatherMap elsewhere. Watches &amp; warnings are sourced from the National Weather Service (United States only). Riding condition scores are a heuristic estimate, not an
         official rideability index — always use your own judgment.
       </small>
     `;
@@ -1124,7 +1126,7 @@
     id: PLUGIN_ID,
     name: "Weather Command",
     description: "One weather plugin for everything: current conditions, hour-by-hour and 3/7-day forecasts, local radar, active NWS watches & warnings, and a motorcycle-specific riding conditions score.",
-    version: "1.1.1",
+    version: "1.1.2",
     icon: "🌦️",
     category: "weather",
     standalone: true,
