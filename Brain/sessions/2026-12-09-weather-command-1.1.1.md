@@ -5,4 +5,4 @@
   Iowa Environmental Mesonet); falls back to the old Rainbow/RainViewer URLs on older RydR builds. Attribution line updated.
 - Files: `data/plugins/weather-command/files/weather-command.js` (copied verbatim from Rydr), version 1.1.0 → 1.1.1 in
   `data/plugins/weather-command/manifest.json`, `data/plugins/manifest.json`, `data/index.json` (+ updatedAt).
-- Status: branch `weather-command-1.1.1`, PR opened; merge alongside Rydr PR #111.
+- Status: merged to main via Rydr-Extensions PR #32 (764c9de) on 2026-12-09 at Ess's request. Rydr PR #111 still open (as of this note).
