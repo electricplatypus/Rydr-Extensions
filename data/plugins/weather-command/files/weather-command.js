@@ -716,6 +716,10 @@
   // the same construction rules for the two providers on the shared
   // timeline RydRRadar.fetchTimeline() already produces.
   function radarTileUrl(frame, x, y, zoom) {
+    // Newer RydRRadar builds share their tile rules (incl. NOAA HRRR frames).
+    if (typeof RydRRadar !== "undefined" && typeof RydRRadar.tileUrl === "function") {
+      return RydRRadar.tileUrl(frame, x, y, zoom);
+    }
     if (frame.provider === "rainbow") {
       return `/api/rainbow-tile?snapshot=${Math.round(frame.snapshot)}&forecastSec=${Math.round(frame.forecastSec)}&z=${zoom}&x=${x}&y=${y}`;
     }
@@ -740,7 +744,7 @@
         </div>
         <div class="wxc-radar-label" data-radar-label>—</div>
         <div class="wxc-radar-legend"><span>Light</span><div class="wxc-radar-legend-bar"></div><span>Heavy</span></div>
-        <div class="wxc-radar-attrib">Radar: RainViewer &amp; Rainbow.ai · Basemap © CARTO, © OpenStreetMap contributors</div>
+        <div class="wxc-radar-attrib">Radar: RainViewer, Rainbow.ai &amp; NOAA HRRR (Iowa Environmental Mesonet) · Basemap © CARTO, © OpenStreetMap contributors</div>
       </div>
     `;
     return panel.querySelector(".wxc-radar-wrap");
@@ -1120,7 +1124,7 @@
     id: PLUGIN_ID,
     name: "Weather Command",
     description: "One weather plugin for everything: current conditions, hour-by-hour and 3/7-day forecasts, local radar, active NWS watches & warnings, and a motorcycle-specific riding conditions score.",
-    version: "1.1.0",
+    version: "1.1.1",
     icon: "🌦️",
     category: "weather",
     standalone: true,
